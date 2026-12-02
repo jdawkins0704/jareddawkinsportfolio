@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Marvel Explorer | Jared Dawkins</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="icon" type="image/png" href="../favicon.jpeg">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="nav">
+    <div class="container nav-inner center-nav">
+      <a class="brand" href="../index.html">
+        <div class="brand-mark"></div>
+        <div class="brand-text">
+          <strong>Jared Dawkins</strong>
+          <span>Portfolio</span>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <main class="container center-content">
+
+    <section class="proj-hero">
+      <h1 class="proj-title">MCU Explorer</h1>
+     <p class="proj-sub">
+  An API-powered React application that makes the Marvel Cinematic Universe
+  easier to search, filter, and explore.
+</p>
+
+      <div class="cta-row">
+  <a class="btn" href="../projects.html">Back to projects</a>
+
+  <a 
+    class="btn btn-outline"
+href="https://final-project-jdawkins0704-main.vercel.app"
+    target="_blank"
+    rel="noopener"
+  >
+    View live project
+  </a>
+</div>
+
+    </section>
+
+    <section class="section center-section">
+      <div class="panel center-panel">
+
+        <h3>Overview</h3>
+<p>
+  MCU Explorer is an interactive web application that helps users navigate
+  Marvel Cinematic Universe titles without feeling overwhelmed by the size
+  of the franchise. Users can search the catalog, filter titles by MCU phase,
+  browse releases chronologically, view title details, and save favorites.
+</p>
+
+<h3>My role</h3>
+<ul class="list">
+  <li>Designed the application’s information architecture and navigation</li>
+  <li>Built the interface with React, HTML, and CSS</li>
+  <li>Integrated live movie data from the TMDB API</li>
+  <li>Created search, phase filtering, timeline, and favorites functionality</li>
+  <li>Deployed the frontend and secure serverless API through Vercel</li>
+</ul>
+
+<h3>Process &amp; thinking</h3>
+<p>
+  I approached MCU Explorer as both a product and technical problem. The MCU
+  contains an expanding catalog of interconnected titles, so I organized the
+  experience around the ways users naturally explore it: searching for a
+  specific title, browsing by phase, following release order, and saving
+  favorites.
+</p>
+
+<p>
+  When the original third-party MCU API became unavailable, I diagnosed the
+  failure and rebuilt the data layer using TMDB. I routed requests through a
+  Vercel serverless function, protected the access token with an environment
+  variable, transformed the response into the structure expected by the
+  interface, and cached results for faster loading.
+</p>
+
+<h3>Outcome</h3>
+<ul class="list">
+  <li>Live MCU information and poster artwork retrieved through TMDB</li>
+  <li>Searchable catalog organized across six MCU phases</li>
+  <li>Chronological timeline and persistent favorites</li>
+  <li>A responsive interface supporting desktop and mobile use</li>
+  <li>A secure API integration that keeps credentials out of the browser</li>
+</ul>
+
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="hr"></div>
+      <span>© <span id="y"></span> Jared Dawkins</span>
+    </footer>
+
+  </main>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
+

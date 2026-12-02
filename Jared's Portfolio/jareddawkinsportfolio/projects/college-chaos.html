@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>College Chaos | Jared Dawkins</title>
+  <meta name="description" content="College Chaos is a multiplayer party card game built around campus life, with private rooms, optional bots, and customizable avatars." />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="icon" type="image/png" href="../favicon.jpeg">
+</head>
+
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner center-nav">
+      <a class="brand" href="../index.html" aria-label="Back to home">
+        <div class="brand-mark"></div>
+        <div class="brand-text">
+          <strong>Jared Dawkins</strong>
+          <span>College Chaos</span>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <main class="container center-content">
+
+    <section class="proj-hero">
+      <h1 class="proj-title">College Chaos</h1>
+      <p class="proj-sub">
+        An original party card game brought online, where college-life prompts, unexpected responses, and a race to graduate bring players together.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn" href="../projects.html">Back to projects</a>
+        <a class="btn btn-outline" href="https://college-chaos.vercel.app/" target="_blank" rel="noopener noreferrer">Play College Chaos</a>
+      </div>
+
+    </section>
+
+    <section class="section center-section">
+      <div class="panel center-panel project-summary">
+
+        <h3>Overview</h3>
+        <p>
+          College Chaos started as a physical card game inspired by campus life. I turned it into a multiplayer website
+          where players answer prompts about academics, campus culture, dorm life, and social life, choose their favorite responses,
+          and complete their student archetype’s degree requirements to graduate.
+        </p>
+
+        <h3>My role</h3>
+        <ul class="list">
+          <li>Created the concept, game rules, and prompt and response cards</li>
+          <li>Designed the branding, category icons, and visual card system</li>
+          <li>Directed the digital build and refined gameplay, onboarding, and profiles</li>
+          <li>Reviewed and iterated on layouts, readability, and player interactions</li>
+        </ul>
+
+        <h3>Process &amp; thinking</h3>
+        <p>
+          I focused on keeping the original game’s personality while making it easy to join and play online.
+          Guest access, optional bots, and a guided demo help players get started. I simplified crowded screens
+          and refined the card layout and avatar controls through repeated iteration.
+        </p>
+        <p>
+          I used ChatGPT and Codex to help write and revise code, troubleshoot issues, and configure deployment
+          and email sign-in. I directed the product decisions and reviewed the experience throughout the build.
+        </p>
+
+        <h3>Outcome</h3>
+        <ul class="list">
+          <li>A live browser game with private multiplayer rooms and optional bots</li>
+          <li>Customizable avatars and optional email-code sign-in</li>
+          <li>Saved profiles, game statistics, and yearbooks</li>
+          <li>A digital experience that carries forward the original card game’s branding</li>
+        </ul>
+
+      </div>
+    </section>
+
+    <section class="section center-section">
+      <div class="panel center-panel">
+
+        <h3>Original card designs</h3>
+        <p style="margin-top: 6px;">
+          The original mockups that inspired the digital game. Scroll or drag to explore.
+        </p>
+
+        <div class="card-table-wrap">
+          <div class="card-table" id="cardTable" role="region" tabindex="0" aria-label="Original card designs; scroll horizontally to explore">
+            <img src="../chaos-1.png" alt="College Chaos card mockup 1" >
+            <img src="../chaos-2.png" alt="College Chaos card mockup 2" >
+            <img src="../chaos-3.png" alt="College Chaos card mockup 3" >
+            <img src="../chaos-4.png" alt="College Chaos card mockup 4" >
+            <img src="../chaos-5.png" alt="College Chaos card mockup 5" >
+            <img src="../chaos-6.png" alt="College Chaos card mockup 6" >
+            <img src="../chaos-7.png" alt="College Chaos card mockup 7" >
+
+          </div>
+        </div>
+
+        <p class="card-hint">
+          <a href="https://drive.google.com/file/d/1HGeWwU3qPY_HaQp_WTM-Ue_184Gs3EzC/view?usp=sharing" target="_blank" rel="noopener noreferrer">View the original card-game instructions</a>
+        </p>
+
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="hr"></div>
+      <span>© <span id="y"></span> Jared Dawkins</span>
+    </footer>
+
+  </main>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+
+    const slider = document.getElementById("cardTable");
+    let isDown = false;
+    let startX = 0;
+    let scrollLeft = 0;
+
+    slider.addEventListener("mousedown", (e) => {
+      isDown = true;
+      slider.classList.add("dragging");
+      startX = e.pageX - slider.offsetLeft;
+      scrollLeft = slider.scrollLeft;
+    });
+
+    slider.addEventListener("mouseleave", () => {
+      isDown = false;
+      slider.classList.remove("dragging");
+    });
+
+    slider.addEventListener("mouseup", () => {
+      isDown = false;
+      slider.classList.remove("dragging");
+    });
+
+    slider.addEventListener("mousemove", (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - slider.offsetLeft;
+      const walk = (x - startX) * 1.4;
+      slider.scrollLeft = scrollLeft - walk;
+    });
+  </script>
+
+  <style>
+    .project-summary h3:not(:first-child) {margin-top: 24px;}
+    .card-table:focus-visible {outline: 3px solid var(--blue); outline-offset: -4px;}
+    .card-hint a {text-decoration: underline; text-underline-offset: 4px;}
+
+    .card-table-wrap {
+      margin-top: 16px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(37, 99, 235, 0.16);
+      background:
+        radial-gradient(1200px 500px at 20% 20%, rgba(124, 58, 237, 0.18), transparent 55%),
+        radial-gradient(900px 600px at 80% 30%, rgba(59, 130, 246, 0.16), transparent 60%),
+        linear-gradient(180deg, rgba(15, 23, 42, 0.94), rgba(2, 6, 23, 0.94));
+      box-shadow: 0 18px 55px rgba(2, 6, 23, 0.35);
+    }
+
+    .card-table {
+      display: flex;
+      gap: 18px;
+      padding: 22px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      cursor: grab;
+    }
+
+    .card-table.dragging {
+      cursor: grabbing;
+    }
+
+    .card-table img {
+        flex: 0 0 auto;
+        width: 460px;
+        max-width: 80vw;
+        height: auto;
+        border-radius: 16px;
+        scroll-snap-align: start;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+        background: rgba(255, 255, 255, 0.03);
+        transition: transform 0.18s ease;
+        }
+
+
+    .card-table img:hover {
+      transform: scale(1.01);
+    }
+
+    .card-hint {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: rgba(55, 65, 81, 0.9);
+    }
+
+    .card-table::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .card-table::-webkit-scrollbar-thumb {
+      background: rgba(59, 130, 246, 0.28);
+      border-radius: 999px;
+    }
+
+    .card-table::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    @media (max-width: 640px) {
+      .card-table {
+        padding: 16px;
+      }
+      .card-table img {
+        width: 420px;
+      }
+    }
+  </style>
+
+</body>
+</html>
+
+
+
+
